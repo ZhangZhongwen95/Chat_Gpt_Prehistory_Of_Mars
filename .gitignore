@@ -1,0 +1,63 @@
+# Secrets and personal files (never commit them)
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+credentials-*.json
+*token*.json
+secrets/
+private/
+
+# Raw, restricted, or bulky research inputs
+data/raw/
+data/private/
+sources/raw/
+downloads/
+archives/
+*.tif
+*.tiff
+*.jp2
+*.img
+*.cub
+*.nc
+*.h5
+*.hdf5
+*.zip
+*.kmz
+*.7z
+*.tar
+*.tar.gz
+*.sqlite
+*.sqlite3
+*.db
+*.gguf
+*.safetensors
+
+# Local environments, caches, and temporary output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+node_modules/
+cache/
+.tmp/
+tmp/
+scratch/
+*.log
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Review the actual staged files before every commit.
+# Gitignore is not retroactive and does not protect tracked history.
