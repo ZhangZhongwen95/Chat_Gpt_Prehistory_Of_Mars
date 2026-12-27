@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "mr": "https://example.invalid/mars-lineage#",
+    "@base": "https://example.invalid/mars-lineage/example/"
+  },
+  "mr:profile": "mars-lineage-audit-demo/1",
+  "mr:claim": "hypothetical shelter-site substrate proxy (synthetic example, not an observation or safety statement)",
+  "@graph": [
+    {"@id":"obs-A","@type":"prov:Entity","mr:role":"root","mr:family":"observation:acquisition-A","mr:complete":true,"mr:label":"synthetic observation A (e.g. a sensor acquisition)"},
+    {"@id":"obs-B","@type":"prov:Entity","mr:role":"root","mr:family":"observation:acquisition-B","mr:complete":true,"mr:label":"synthetic observation B (separate acquisition by assumption)"},
+    {"@id":"model-M","@type":"prov:Entity","mr:role":"root","mr:family":"model:method-M","mr:complete":true,"mr:label":"synthetic substantive analysis model, not generic software"},
+    {"@id":"card-D","@type":"prov:Entity","mr:role":"card","mr:complete":true,"prov:hadPrimarySource":{"@id":"obs-A"},"prov:wasDerivedFrom":{"@id":"model-M"}},
+    {"@id":"card-E","@type":"prov:Entity","mr:role":"card","mr:complete":true,"prov:wasRevisionOf":{"@id":"card-D"}},
+    {"@id":"card-F","@type":"prov:Entity","mr:role":"card","mr:complete":true,"prov:hadPrimarySource":{"@id":"obs-B"},"prov:wasDerivedFrom":{"@id":"model-M"}},
+    {"@id":"card-G","@type":"prov:Entity","mr:role":"card","mr:complete":true,"prov:wasDerivedFrom":{"@id":"obs-B"}},
+    {"@id":"card-H","@type":"prov:Entity","mr:role":"card","mr:complete":false,"prov:wasDerivedFrom":[{"@id":"obs-A"},{"@id":"unknown-analysis"}]}
+  ]
+}
